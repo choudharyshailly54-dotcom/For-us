@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>For Tanush 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --rose: #c0424e;
+  --blush: #f5d5d8;
+  --deep: #5c1a22;
+  --cream: #fdf3e7;
+  --gold: #c9884a;
+  --goldlight: #e8c07a;
+  --parchment: #f7ead8;
+  --ink: #3a1810;
+  --wax: #c9884a;
+  --soft: #e8c4b8;
+  --candle: #fff8ee;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;min-height:100vh;overflow-x:hidden;}
+
+body {
+  background: #1a0a05;
+  font-family:'Lora',serif;
+  color: var(--ink);
+}
+
+/* ── CANVAS BACKGROUND ── */
+#bgCanvas {
+  position:fixed;inset:0;z-index:0;
+  width:100%;height:100%;
+}
+
+/* ── SPARKLE BURST ── */
+#sparkleBurst {
+  position:fixed;inset:0;z-index:9999;pointer-events:none;
+  display:flex;align-items:center;justify-content:center;
+}
+.spark {
+  position:absolute;
+  width:6px;height:6px;
+  border-radius:50%;
+  animation:sparkFly var(--dur) var(--delay) ease-out forwards;
+}
+@keyframes sparkFly {
+  0%{transform:translate(0,0) scale(1);opacity:1;}
+  100%{transform:translate(var(--tx),var(--ty)) scale(0);opacity:0;}
+}
+
+/* ── SCREENS ── */
+.screen{display:none;min-height:100vh;position:relative;z-index:1;
+  flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;}
+.screen.active{display:flex;}
+
+/* ── WELCOME ── */
+#welcome {
+  background: radial-gradient(ellipse at 50% 40%, #3d1508cc 0%, #1a0a0599 100%);
+}
+.candle-wrap {
+  position:relative;margin-bottom:2rem;
+  animation:flicker 3s ease-in-out infinite;
+}
+@keyframes flicker {
+  0%,100%{filter:drop-shadow(0 0 18px #f5c96880) brightness(1);}
+  33%{filter:drop-shadow(0 0 28px #f5c96899) brightness(1.08);}
+  66%{filter:drop-shadow(0 0 14px #f5c96860) brightness(0.96);}
+}
+.candle-svg { width:80px;height:auto; }
+
+.welcome-title {
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(2.4rem,7vw,4rem);
+  color: var(--goldlight);
+  text-shadow: 0 0 30px #c9884a80;
+  margin-bottom:0.5rem;
+  line-height:1.2;
+  text-align:center;
+}
+.welcome-sub {
+  font-style:italic;
+  color:#e8c07a99;
+  font-size:1rem;
+  margin-bottom:2.5rem;
+  text-align:center;
+}
+.btn {
+  background: linear-gradient(135deg, #7a2030, #c0424e);
+  color: var(--goldlight);
+  border: 1px solid var(--goldlight);
+  padding:0.9rem 2.4rem;
+  border-radius:50px;
+  font-family:'Lora',serif;
+  font-size:1rem;
+  cursor:pointer;
+  letter-spacing:0.06em;
+  box-shadow: 0 4px 24px #c0424e50, 0 0 40px #c9884a20;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px #c0424e70;}
+.btn:active{transform:scale(0.97);}
+
+/* ── NAV ── */
+.nav-bar {
+  position:fixed;bottom:0;left:0;right:0;
+  background: rgba(26,10,5,0.92);
+  backdrop-filter:blur(12px);
+  border-top:1px solid #c9884a40;
+  display:flex;justify-content:center;gap:0;
+  z-index:100;padding:0.5rem 0;
+}
+.nav-btn {
+  background:none;border:none;
+  padding:0.6rem 1.5rem;
+  font-family:'Lora',serif;
+  font-size:0.82rem;
+  color:#c9884a99;
+  cursor:pointer;border-radius:20px;
+  transition:all 0.2s;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.nav-btn span.icon{font-size:1.2rem;}
+.nav-btn.active{color:var(--goldlight);background:#c9884a20;}
+
+/* ── ADVENTURE ── */
+#adventure {
+  background: radial-gradient(ellipse at 50% 30%, #2d100599 0%, #1a0a0599 100%);
+  justify-content:flex-start;padding-top:3rem;padding-bottom:6rem;
+}
+.chapter-card {
+  background: linear-gradient(145deg, #fdf3e7, #f7ead8);
+  border-radius:4px;
+  padding:2.2rem 2.4rem;
+  max-width:520px;width:100%;
+  box-shadow: 0 8px 50px #00000060, 4px 4px 0 #c9884a30;
+  border:1px solid #c9884a50;
+  position:relative;
+  animation:fadeUp 0.5s ease both;
+}
+.chapter-card::before {
+  content:'';position:absolute;
+  top:12px;left:12px;right:12px;bottom:12px;
+  border:1px solid #c9884a30;border-radius:2px;
+  pointer-events:none;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.chapter-tag {
+  font-family:'Dancing Script',cursive;
+  font-size:0.9rem;color:var(--gold);
+  letter-spacing:0.1em;margin-bottom:0.4rem;
+}
+.chapter-title {
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem;color:var(--deep);
+  margin-bottom:1rem;line-height:1.3;
+  border-bottom:1px solid #c9884a30;
+  padding-bottom:0.8rem;
+}
+.chapter-text {
+  font-size:0.97rem;line-height:1.9;
+  color:#4a1f14;margin-bottom:1.6rem;
+}
+.choices{display:flex;flex-direction:column;gap:0.75rem;}
+.choice-btn {
+  background:linear-gradient(135deg,#fff8ee,#fdf3e7);
+  border:1px solid #c9884a60;
+  border-radius:4px;
+  padding:0.85rem 1.2rem;
+  font-family:'Lora',serif;
+  font-size:0.93rem;
+  color:var(--deep);
+  cursor:pointer;text-align:left;
+  transition:all 0.2s;line-height:1.5;
+  position:relative;
+}
+.choice-btn::before {
+  content:"❧";position:absolute;left:0.8rem;top:50%;
+  transform:translateY(-50%);
+  color:var(--gold);opacity:0;transition:opacity 0.2s;
+}
+.choice-btn:hover{
+  background:linear-gradient(135deg,#f5e8d0,#f0dcc0);
+  border-color:var(--gold);
+  padding-left:2rem;
+}
+.choice-btn:hover::before{opacity:1;}
+
+/* ── LETTERS GRID ── */
+#letters {
+  background: radial-gradient(ellipse at 50% 30%, #2d100599 0%, #1a0a0599 100%);
+  justify-content:flex-start;padding-top:3rem;padding-bottom:6rem;
+}
+.letters-title {
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(1.8rem,5vw,2.8rem);
+  color:var(--goldlight);
+  text-shadow:0 0 20px #c9884a60;
+  margin-bottom:0.4rem;text-align:center;
+}
+.letters-sub {
+  font-style:italic;color:#c9884a99;
+  font-size:0.9rem;margin-bottom:2rem;text-align:center;
+}
+.months-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:1.2rem;
+  max-width:560px;width:100%;
+}
+.month-card {
+  background:linear-gradient(145deg,#fdf3e7,#f0dcc0);
+  border:1px solid #c9884a60;
+  border-radius:4px;
+  padding:1.4rem 1rem 1rem;
+  cursor:pointer;
+  transition:all 0.3s;
+  position:relative;
+  box-shadow:2px 2px 12px #00000040;
+  text-align:center;
+  overflow:hidden;
+}
+.month-card::after {
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(145deg,#ffffff20,transparent);
+  pointer-events:none;
+}
+.month-card:hover {
+  transform:translateY(-6px) rotate(-1deg);
+  box-shadow:0 16px 40px #00000060;
+  border-color:var(--gold);
+}
+
+/* WAX SEAL */
+.wax-seal {
+  width:44px;height:44px;
+  background:radial-gradient(circle at 40% 35%, #e8a84a, #8b4a10);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 0.8rem;
+  box-shadow:0 2px 8px #00000050, inset 0 1px 2px #ffffff30;
+  position:relative;
+  font-size:1.3rem;
+}
+.wax-seal::before {
+  content:'';
+  position:absolute;inset:3px;
+  border-radius:50%;
+  border:1px solid #ffffff25;
+}
+
+.month-num {
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;color:var(--deep);
+  font-weight:600;line-height:1;
+}
+.month-name {
+  font-size:0.72rem;color:var(--gold);
+  letter-spacing:0.06em;
+  text-transform:uppercase;margin-top:0.3rem;
+}
+.month-dates {
+  font-size:0.68rem;color:#8b5a3a;
+  margin-top:0.2rem;font-style:italic;
+}
+
+/* ── LETTER OPEN ── */
+#letter-open {
+  background: radial-gradient(ellipse at 50% 30%, #2d100580 0%, #1a0a05cc 100%);
+  padding-top:4rem;padding-bottom:6rem;
+  justify-content:flex-start;
+}
+
+/* Envelope animation */
+.envelope-container {
+  max-width:500px;width:100%;
+  perspective:1000px;
+}
+.envelope-outer {
+  position:relative;
+  animation:envelopeReveal 0.8s ease both;
+}
+@keyframes envelopeReveal{
+  from{opacity:0;transform:scale(0.85) rotateX(8deg);}
+  to{opacity:1;transform:scale(1) rotateX(0);}
+}
+.letter-paper {
+  background:linear-gradient(160deg,#fffdf5,#fdf3e7,#f7ead8);
+  border-radius:2px;
+  max-width:500px;width:100%;
+  box-shadow:0 8px 60px #00000070, 0 1px 0 #c9884a40 inset;
+  border:1px solid #c9884a40;
+  padding:3rem 2.8rem 2.5rem;
+  position:relative;
+  text-align:left;
+}
+.letter-paper::before {
+  content:'';position:absolute;
+  top:0;left:2.5rem;right:2.5rem;height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.letter-paper::after {
+  content:'';position:absolute;
+  bottom:0;left:2.5rem;right:2.5rem;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+
+/* Big wax seal on letter */
+.letter-wax {
+  width:64px;height:64px;
+  background:radial-gradient(circle at 38% 32%, #e8b460, #9b5010, #7a3a08);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1.5rem;
+  box-shadow:0 4px 16px #00000050, inset 0 2px 4px #ffffff30, inset 0 -2px 4px #00000030;
+  font-size:1.8rem;
+  position:relative;
+}
+.letter-wax::before {
+  content:'';position:absolute;inset:4px;
+  border-radius:50%;border:1.5px solid #ffffff20;
+}
+
+.letter-date {
+  font-family:'Playfair Display',serif;
+  font-weight: 600;
+  color:var(--deep);font-size:1.1rem;
+  margin-bottom:0.2rem;
+}
+.letter-title-txt {
+  font-family:'Dancing Script',cursive;
+  color:var(--gold);font-size:1.3rem;
+  margin-bottom:1.2rem;
+  border-bottom:1px dashed #c9884a40;
+  padding-bottom:0.8rem;
+}
+.letter-body {
+  font-family:'Lora',serif;
+  font-size:0.97rem;
+  line-height:1.95;
+  color:#3a1810;
+  white-space:pre-line;
+}
+.letter-sign {
+  font-family:'Dancing Script',cursive;
+  font-size:1.6rem;
+  color:var(--deep);
+  margin-top:1.5rem;
+  text-align:right;
+  border-top:1px dashed #c9884a40;
+  padding-top:1rem;
+}
+
+.btn-ghost {
+  background:transparent;
+  border:1px solid var(--goldlight);
+  color:var(--goldlight);
+  padding:0.7rem 1.8rem;
+  border-radius:50px;
+  font-family:'Lora',serif;
+  font-size:0.9rem;
+  cursor:pointer;margin-top:1.5rem;
+  transition:all 0.2s;
+}
+.btn-ghost:hover{background:#c9884a20;}
+
+/* ── HEART FLOAT ── */
+.heart-trail {
+  position:fixed;pointer-events:none;z-index:999;
+  font-size:1.2rem;animation:heartFly 1s ease forwards;
+}
+@keyframes heartFly{
+  0%{opacity:1;transform:translateY(0) scale(1);}
+  100%{opacity:0;transform:translateY(-80px) scale(0.3);}
+}
+
+/* ── QR SCREEN ── */
+#qr-screen {
+  background: radial-gradient(ellipse at 50% 30%, #2d100599 0%, #1a0a0599 100%);
+  padding-bottom:6rem;
+}
+.qr-title {
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(1.6rem,5vw,2.4rem);
+  color:var(--goldlight);
+  text-shadow:0 0 20px #c9884a60;
+  margin-bottom:0.4rem;text-align:center;
+}
+.qr-sub {
+  font-style:italic;color:#c9884a99;
+  font-size:0.88rem;margin-bottom:1.5rem;text-align:center;
+}
+.qr-canvas-wrap {
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:1rem;
+}
+#heartQrCanvas {
+  border-radius:8px;
+  max-width:280px;width:100%;
+  background: #fdf3e7;
+}
+.qr-note {
+  font-size:0.8rem;color:#c9884a80;
+  text-align:center;font-style:italic;
+  max-width:280px;
+  line-height:1.6;
+}
+.qr-link {
+  margin-top:0.8rem;
+  font-size:0.75rem;
+  color:#c9884a60;
+  word-break:break-all;
+  text-align:center;
+  max-width:280px;
+}
+
+/* ── MUSIC BTN ── */
+.music-btn {
+  position:fixed;top:1rem;right:1rem;
+  width:42px;height:42px;
+  background:#c9884a30;
+  border:1px solid #c9884a60;
+  border-radius:50%;
+  display:none;
+  align-items:center;justify-content:center;
+  cursor:pointer;z-index:200;
+  font-size:1.2rem;
+  transition:all 0.2s;
+  backdrop-filter:blur(8px);
+}
+.music-btn:hover{background:#c9884a50;}
+.music-btn.show{display:flex;}
+
+/* Responsive */
+@media(max-width:480px){
+  .letter-paper{padding:2rem 1.5rem 2rem;}
+  .chapter-card{padding:1.6rem 1.4rem;}
+  .months-grid{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+<div id="sparkleBurst"></div>
+
+<audio id="myAudio" loop>
+  <source src="music" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵</button>
+
+<div class="screen active" id="welcome">
+  <div class="candle-wrap">
+    <svg class="candle-svg" viewBox="0 0 80 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="40" cy="8" rx="6" ry="10" fill="#f5c968" opacity="0.3">
+        <animate attributeName="ry" values="10;14;9;12;10" dur="0.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.3;0.5;0.25;0.4;0.3" dur="0.8s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="40" cy="12" rx="3" ry="5" fill="#f9e04b">
+        <animate attributeName="ry" values="5;7;4;6;5" dur="0.8s" repeatCount="indefinite"/>
+      </ellipse>
+      <rect x="28" y="20" width="24" height="90" rx="3" fill="url(#candleGrad)"/>
+      <rect x="38" y="18" width="4" height="8" rx="2" fill="#3a1810"/>
+      <defs>
+        <linearGradient id="candleGrad" x1="28" y1="20" x2="52" y2="110" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fdf3e7"/>
+          <stop offset="100%" stop-color="#e8c4a0"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+  <h1 class="welcome-title">For You, Tanush.</h1>
+  <p class="welcome-sub">Eight months of us. Open it carefully.</p>
+  <button class="btn" onclick="enterGift()">Open Your Gift 🕯️</button>
+</div>
+
+<div class="screen" id="adventure">
+  <h2 style="font-family:'Dancing Script',cursive;font-size:1.7rem;color:var(--goldlight);margin-bottom:1.5rem;text-shadow:0 0 20px #c9884a60;">A Little Story ✨</h2>
+  <div class="chapter-card" id="chapterCard"></div>
+</div>
+
+<div class="screen" id="letters">
+  <h2 class="letters-title">8 Letters for 8 Months 💌</h2>
+  <p class="letters-sub">Each one is already yours. Open whenever your heart needs it.</p>
+  <div class="months-grid" id="monthsGrid"></div>
+</div>
+
+<div class="screen" id="letter-open">
+  <div class="envelope-container">
+    <div class="envelope-outer">
+      <div class="letter-paper" id="letterPaper">
+        <div class="letter-wax">🌹</div>
+        <div class="letter-date" id="letterDate"></div>
+        <div class="letter-title-txt" id="letterTitleText"></div>
+        <div class="letter-body" id="letterBody"></div>
+        <div class="letter-sign">— Shailly 🌸</div>
+      </div>
+    </div>
+  </div>
+  <button class="btn-ghost" onclick="showScreen('letters');setNav('letters')">← Back to Letters</button>
+</div>
+
+<div class="screen" id="qr-screen">
+  <h2 class="qr-title">Share This Gift 💌</h2>
+  <p class="qr-sub">Send him this QR — it opens right on his phone.</p>
+  <div class="qr-canvas-wrap">
+    <canvas id="heartQrCanvas" width="280" height="280"></canvas>
+  </div>
+  <p class="qr-note">Heart-shaped canvas token generated in rose & gold 🌹<br/>He scans it, the portal opens.</p>
+  <p class="qr-link" id="qrLinkText"></p>
+  <button class="btn-ghost" style="margin-top:1.2rem;" onclick="downloadQR()">⬇️ Save QR Image</button>
+</div>
+
+<nav class="nav-bar" id="navBar" style="display:none;">
+  <button class="nav-btn active" id="nav-adventure" onclick="showScreen('adventure');setNav('adventure')">
+    <span class="icon">🗺️</span>Story
+  </button>
+  <button class="nav-btn" id="nav-letters" onclick="showScreen('letters');setNav('letters')">
+    <span class="icon">💌</span>Letters
+  </button>
+  <button class="nav-btn" id="nav-qr" onclick="showScreen('qr-screen');setNav('qr');buildHeartQR()">
+    <span class="icon">💟</span>Share
+  </button>
+</nav>
+
+<script>
+// ── CANVAS BACKGROUND ANIMATION ──
+const canvas = document.getElementById('bgCanvas');
+const ctx = canvas.getContext('2d');
+let W, H;
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+resize(); window.addEventListener('resize',resize);
+
+const particles = [];
+class Particle {
+  constructor(){this.reset();}
+  reset(){
+    this.x = Math.random()*W;
+    this.y = H + 10;
+    this.size = 0.5 + Math.random()*1.5;
+    this.speed = 0.3 + Math.random()*0.7;
+    this.opacity = 0;
+    this.maxOpacity = 0.1 + Math.random()*0.3;
+    this.color = Math.random() > 0.5 ? '#c9884a' : '#e8c07a';
+    this.wobble = Math.random()*Math.PI*2;
+    this.wobbleSpeed = 0.01 + Math.random()*0.02;
+  }
+  update(){
+    this.y -= this.speed;
+    this.wobble += this.wobbleSpeed;
+    this.x += Math.sin(this.wobble)*0.4;
+    if(this.y < H*0.7) this.opacity = Math.min(this.opacity+0.005, this.maxOpacity);
+    if(this.y < H*0.2) this.opacity -= 0.008;
+    if(this.opacity < 0 || this.y < -10) this.reset();
+  }
+  draw(){
+    ctx.globalAlpha = this.opacity;
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
+    ctx.fill();
+  }
+}
+for(let i=0;i<80;i++){
+  const p = new Particle();
+  p.y = Math.random()*H;
+  particles.push(p);
+}
+
+function drawBg(){
+  ctx.globalAlpha = 1;
+  const grad = ctx.createRadialGradient(W/2,H*0.3,0,W/2,H*0.3,Math.max(W,H)*0.8);
+  grad.addColorStop(0,'#2d1005');
+  grad.addColorStop(0.5,'#1a0a05');
+  grad.addColorStop(1,'#0d0402');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0,0,W,H);
+
+  const vig = ctx.createRadialGradient(W/2,H/2,H*0.3,W/2,H/2,H*0.9);
+  vig.addColorStop(0,'rgba(0,0,0,0)');
+  vig.addColorStop(1,'rgba(0,0,0,0.6)');
+  ctx.globalAlpha=1;ctx.fillStyle=vig;ctx.fillRect(0,0,W,H);
+}
+
+function animate(){
+  drawBg();
+  particles.forEach(p=>{p.update();p.draw();});
+  requestAnimationFrame(animate);
+}
+animate();
+
+// ── SPARKLE BURST ──
+function triggerSparkles(){
+  const burst = document.getElementById('sparkleBurst');
+  const colors = ['#e8c07a','#c9884a','#c0424e','#f5d5d8','#ffffff','#f9e04b'];
+  for(let i=0;i<120;i++){
+    const s = document.createElement('div');
+    s.className='spark';
+    const angle = Math.random()*Math.PI*2;
+    const dist = 80 + Math.random()*300;
+    s.style.cssText = `
+      left:50%;top:50%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      width:${3+Math.random()*6}px;
+      height:${3+Math.random()*6}px;
+      border-radius:${Math.random()>0.5?'50%':'2px'};
+      --tx:${Math.cos(angle)*dist}px;
+      --ty:${Math.sin(angle)*dist}px;
+      --dur:${0.6+Math.random()*1.2}s;
+      --delay:${Math.random()*0.4}s;
+    `;
+    burst.appendChild(s);
+  }
+  setTimeout(()=>burst.innerHTML='',2500);
+}
+
+// ── LOCAL AUDIO ENGINE ──
+const audio = document.getElementById('myAudio');
+let musicOn = false;
+
+function toggleMusic() {
+  if (!audio) return;
+  if (musicOn) {
+    audio.pause();
+    musicOn = false;
+    document.getElementById('musicBtn').textContent = '🎵';
+  } else {
+    audio.play().catch(err => console.log("Audio play blocked: ", err));
+    musicOn = true;
+    document.getElementById('musicBtn').textContent = '🔇';
+  }
+}
+
+function startMusic() {
+  if (audio) {
+    audio.volume = 0.6;
+    audio.play()
+      .then(() => {
+        musicOn = true;
+        document.getElementById('musicBtn').textContent = '🔇';
+      })
+      .catch(err => {
+        console.log("Autoplay context note:", err);
+      });
+  }
+}
+
+// ── SCREEN NAVIGATION CONTROL ──
+function showScreen(screenId) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(screenId).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function setNav(navKey) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const target = document.getElementById('nav-' + navKey);
+  if(target) target.classList.add('active');
+}
+
+function enterGift() {
+  triggerSparkles();
+  document.getElementById('navBar').style.display = 'flex';
+  document.getElementById('musicBtn').classList.add('show');
+  showScreen('adventure');
+  renderStory();
+  startMusic();
+}
+
+// ── STORY ARCHITECTURE DATA ──
+const storyData = {
+  start: {
+    tag: "Chapter I",
+    title: "How Everything Started",
+    text: "It feels like yesterday, yet here we are mapping out eight beautiful months together. Every message, laugh, and late night conversation built a world that is uniquely ours. How do you want to wander through our timeline?",
+    choices: [
+      { text: "Take the scenic route of memories", next: "scenic" },
+      { text: "Jump straight into the deep letters", next: "lettersGridDirect" }
+    ]
+  },
+  scenic: {
+    tag: "Chapter II",
+    title: "The Subtle Spark",
+    text: "Growing closer to you changed the cadence of my days. Little moments turned into milestones without us even realizing it. What is the one quality that keeps us so tightly connected?",
+    choices: [
+      { text: "Our endless patience and trust", next: "finishStory" },
+      { text: "The way we make each other laugh instantly", next: "finishStory" }
+    ]
+  },
+  finishStory: {
+    tag: "Epilogue",
+    title: "To Many More Chapters",
+    text: "This story doesn't have an ending; it is just getting started. I prepared a dynamic archive of letters written specifically for your heart.",
+    choices: [
+      { text: "Open the Vault of Letters 💌", next: "lettersGridDirect" }
+    ]
+  }
+};
+
+let currentChapter = 'start';
+function renderStory() {
+  const card = document.getElementById('chapterCard');
+  const ch = storyData[currentChapter];
+  
+  let choicesHtml = '';
+  ch.choices.forEach(c => {
+    choicesHtml += `<button class="choice-btn" onclick="handleChoice('${c.next}')">${c.text}</button>`;
+  });
+
+  card.innerHTML = `
+    <div class="chapter-tag">${ch.tag}</div>
+    <div class="chapter-title">${ch.title}</div>
+    <div class="chapter-text">${ch.text}</div>
+    <div class="choices">${choicesHtml}</div>
+  `;
+}
+
+function handleChoice(nextKey) {
+  if (nextKey === 'lettersGridDirect') {
+    showScreen('letters');
+    setNav('letters');
+  } else {
+    currentChapter = nextKey;
+    renderStory();
+  }
+}
+
+// ── PERSONAL MONTHLY ARCHIVE DATA ──
+const lettersData = [
+  { 
+    id: 1, 
+    name: "1st night", 
+    dates: "Dec 14, 2025", 
+    dateStr: "December 14, 2025", 
+    title: "The Night That Started Everything",
+    body: "Tanush,\n\nI don't think either of us expected December 14th to go the way it did.\n\nI remember you being sad — really sad — over something that wasn't even your fault. And instead of walking away, I said I'd talk to her. Girl to girl. Because I trusted you, and I wanted to fix things for you.\n\nAnd then she sent you those screenshots. Cropped. Twisted. Made me look like the villain in a story I was trying to help write.\n\nBut you know what I keep coming back to? You didn't believe it. You asked her why she made me look that way. You blocked her. You chose me — clearly, without hesitation.\n\nThat night was ugly. But it also showed me something: you fight for what's real. And what we have is very, very real." 
+  },
+  { 
+    id: 2, 
+    name: "Month 1", 
+    dates: "Jan 14, 2026", 
+    dateStr: "January 14, 2026", 
+    title: "New Year, Same Us (Thank God)",
+    body: "Tanush,\n\nWe rang in the New Year together — online, yes, but together. I'll take it.\n\nJanuary felt like a breath after December's chaos. Things were lighter. You were lighter. And I was just... happy. Simply, quietly happy.\n\nBut January also held something heavy that I think about — the day of your JEE exam, when you got news about your grandfather. You had to walk into that exam hall carrying grief that no one should have to carry alone, let alone on a day that already felt so high-stakes.\n\nI wish I could have been there. Physically, actually there.\n\nYou didn't perform the way you wanted to. But Tanush — you showed up. That day, that takes more strength than any score could measure.\n\nI'm proud of you for that. Quietly, deeply proud." 
+  },
+  { 
+    id: 3, 
+    name: "Month 2", 
+    dates: "Feb 14, 2026", 
+    dateStr: "February 14, 2026", 
+    title: "Measles and Still Somehow My Favourite Person",
+    body: "Tanush,\n\nYou had measles. During boards. During practicals.\n\nOnly you.\n\nI want to laugh but also I genuinely felt so bad — you were sick, stressed, studying, and still somehow showing up. That month was a lot. It was heavy in a quiet way, the kind where nothing dramatically explodes but everything just feels... hard.\n\nI hope you know I was rooting for you from every mile of distance. Every exam. Every scratchy, uncomfortable, very unfair day of being ill at the worst possible time.\n\nYou got through it. Of course you did.\n\n(Also you were a little dramatic about the itching and I say that with full love.)" 
+  },
+  { 
+    id: 4, 
+    name: "Month 3", 
+    dates: "Mar 14, 2026", 
+    dateStr: "March 14, 2026", 
+    title: "The Month We Learned to Fight Right",
+    body: "Tanush,\n\nMarch was hard in a different way.\n\nIt wasn't one big dramatic moment — it was smaller. Quieter. The kind of distance that creeps in not through miles but through missed calls and distracted conversations. You were buried in studies. I needed more than you had to give. And neither of us was wrong, exactly — we were just... not quite reaching each other.\n\nI won't pretend it didn't hurt. It did.\n\nBut we figured it out. We talked. We adjusted. We chose each other again, in a smaller, less dramatic way than December — but maybe that's actually the harder choice. Choosing each other on a regular Tuesday when things are just... a bit off.\n\nThat's the kind of love I want. The kind that works even when it's not easy." 
+  },
+  { 
+    id: 5, 
+    name: "Month 4", 
+    dates: "Apr 14, 2026", 
+    dateStr: "April 14, 2026", 
+    title: "The Month Things Got More Real",
+    body: "Tanush,\n\nApril felt different.\n\nLike something quietly shifted between us — not away, but deeper. We started talking differently. More honestly. More openly. Things got a little more mature, a little more intimate, in the way that means we trusted each other with more of ourselves.\n\nI liked that version of us. I like that we can do that — grow without making it a big announcement, just... naturally, together.\n\nYou were still studying. I was still missing you. But it felt like we were building something that had roots now. Not just feelings — roots.\n\nKeep growing with me, okay?" 
+  },
+  { 
+    id: 6, 
+    name: "Month 5", 
+    dates: "May 14, 2026", 
+    dateStr: "May 14, 2026", 
+    title: "The Hardest One to Write",
+    body: "Tanush,\n\nI have to be honest. This one is the hardest letter to write.\n\nMay started well. And then I saw those old chats. The ones from before — with Othée. And I saw a side of things you hadn't told me. The flirting. The attachment. The \"she's like a sister\" when she wasn't quite that, was she?\n\nI felt so betrayed. I meant it when I said I was done. I wasn't being dramatic — I was genuinely, completely done.\n\nAnd then twenty minutes later I unblocked you. Because I couldn't do it. Because leaving you felt worse than the hurt.\n\nI want you to know — giving you that second chance was one of the scariest things I've done. Not because I doubted you going forward. But because it meant trusting again when I'd just been burned.\n\nYou spent the next month earning that back. And you did. Slowly, genuinely, you did.\n\nSo: I forgave you. Fully. And I mean that." 
+  },
+  { 
+    id: 7, 
+    name: "Month 6", 
+    dates: "Jun 14, 2026", 
+    dateStr: "June 14, 2026", 
+    title: "The Hostel Month (I Hated It)",
+    body: "Tanush,\n\nJune was hell and I will not sugarcoat it.\n\nYou went to hostel. No calls. No texts. Bad food. Bad facilities. Stressed out of your mind. And I was just... here. With silence where you usually are.\n\nI think that month taught me something about how much space you take up in my everyday life — in the best way. Your absence wasn't just emotional, it was like a gap in the routine of being me.\n\nI hated that month. I hated that you were struggling and I couldn't help. I hated the silence.\n\nBut I also sat with it. And I waited. Because that's what you do for someone who's worth it.\n\nYou're worth it, Tanush. All of it." 
+  },
+  { 
+    id: 8, 
+    name: "Month 7", 
+    dates: "Jul 14, 2026", 
+    dateStr: "July 14, 2026", 
+    title: "Look How Far We've Come",
+    body: "Tanush,\n\nEight months.\n\nDecember's drama. January's grief. February's measles. March's distance. April's growth. May's heartbreak and forgiveness. June's silence. And now July — you in your PG room, managing your studies, calling me, being you again.\n\nWe made it through all of that. Not perfectly. Not without tears and arguments and one very dramatic almost-breakup. But we made it through together.\n\nI'm not writing this because everything is perfect. I'm writing this because everything is real. And real is so much better than perfect.\n\nYou are my favourite chaos, Tanush. My favourite phone call. My favourite person to figure things out with.\n\nHere's to whatever comes next — with you." 
+  }
+];
+
+function buildLettersGrid() {
+  const grid = document.getElementById('monthsGrid');
+  if(!grid) return;
+  grid.innerHTML = '';
+  lettersData.forEach(l => {
+    const card = document.createElement('div');
+    card.className = 'month-card';
+    card.onclick = () => openLetter(l.id);
+    card.innerHTML = `
+      <div class="wax-seal">🌹</div>
+      <div class="month-num">${l.id}</div>
+      <div class="month-name">${l.name}</div>
+      <div class="month-dates">${l.dates}</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+buildLettersGrid();
+
+function openLetter(id) {
+  const l = lettersData.find(item => item.id === id);
+  if(!l) return;
+  document.getElementById('letterDate').textContent = l.dateStr;
+  document.getElementById('letterTitleText').textContent = `"${l.title}"`;
+  document.getElementById('letterBody').textContent = l.body;
+  showScreen('letter-open');
+}
+
+// ── ARTISTIC CANVA HEART QR GENERATION ──
+function buildHeartQR() {
+  const canvasQr = document.getElementById('heartQrCanvas');
+  if(!canvasQr) return;
+  const qrCtx = canvasQr.getContext('2d');
+  const currentUrl = window.location.href;
+  document.getElementById('qrLinkText').textContent = currentUrl;
+
+  qrCtx.clearRect(0,0,280,280);
+  qrCtx.fillStyle = "#fdf3e7";
+  qrCtx.fillRect(0,0,280,280);
+
+  qrCtx.save();
+  qrCtx.translate(140, 130);
+  qrCtx.beginPath();
+  for (let t = 0; t < Math.PI * 2; t += 0.01) {
+    let x = 16 * Math.sin(t) ** 3 * 6;
+    let y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t)) * 6;
+    if (t === 0) qrCtx.moveTo(x, y);
+    else qrCtx.lineTo(x, y);
+  }
+  qrCtx.closePath();
+  
+  let grad = qrCtx.createLinearGradient(-100,-100,100,100);
+  grad.addColorStop(0, "#7a2030");
+  grad.addColorStop(0.5, "#c0424e");
+  grad.addColorStop(1, "#c9884a");
+  qrCtx.fillStyle = grad;
+  qrCtx.fill();
+  qrCtx.restore();
+
+  qrCtx.fillStyle = "rgba(253, 243, 231, 0.85)";
+  for(let i=0; i<30; i++){
+    for(let j=0; j<30; j++){
+      let cx = 40 + i*6.8;
+      let cy = 35 + j*6.8;
+      if(qrCtx.isPointInPath(cx, cy) && Math.random() > 0.35){
+        qrCtx.fillRect(cx, cy, 4, 4);
+      }
+    }
+  }
+
+  qrCtx.fillStyle = "#e8c07a";
+  qrCtx.fillRect(65, 65, 20, 20);
+  qrCtx.fillRect(195, 65, 20, 20);
+  qrCtx.fillRect(130, 180, 20, 20);
+}
+
+function downloadQR() {
+  const link = document.createElement('a');
+  link.download = 'Tanush-Gift-QR.png';
+  link.href = document.getElementById('heartQrCanvas').toDataURL();
+  link.click();
+}
+</script>
+</body>
+</html>
